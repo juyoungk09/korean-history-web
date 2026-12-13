@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { EVENTS, QUESTIONS, UNITS } from "../data.js";
+import { QUESTIONS2 } from "../questions2.js";
 import { fmtDate, fmtShort, shuffle, unitCode } from "../lib.js";
 import { buildQuiz, orderAnswer, reshuffle } from "../quiz.js";
 
@@ -7,6 +8,8 @@ const ALL = UNITS.map((u) => u.id);
 const TYPES = [
   ["mix", "섞어서"],
   ["bank", "개념·사료 문제"],
+  ["bank2", "추가 문제"],
+  ["between", "사이 사건"],
   ["year", "연도 맞히기"],
   ["order", "순서 배열"],
   ["gov", "어느 정부 때?"],
@@ -63,7 +66,7 @@ function Setup({ units, setUnits, type, setType, count, setCount, onStart, stat 
       <p className="hint">
         {stat.total
           ? `지금까지 ${stat.total}문제를 풀었고 정답률은 ${Math.round((stat.ok / stat.total) * 100)}%입니다.`
-          : `문제 은행 ${QUESTIONS.length}문항 + 연대기 ${EVENTS.length}개 사건에서 자동 출제됩니다.`}
+          : `개념·사료 ${QUESTIONS.length}문항, 추가 문제 ${QUESTIONS2.length}문항 + 연대기 ${EVENTS.length}개 사건에서 자동 출제됩니다.`}
       </p>
     </div>
   );
