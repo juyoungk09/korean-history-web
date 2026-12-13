@@ -227,3 +227,110 @@ mark { background: var(--accent-soft); color: inherit; border-radius: 3px; paddi
 }
 .sum-body .check::before { content: "✔ 시험 포인트"; display: block; font-weight: 700; color: var(--accent); margin-bottom: 4px; font-size: 13px; }
 .sum-body .check ul { margin: 0; }
+
+/* ───────── 모의고사 ───────── */
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.num { font-variant-numeric: tabular-nums; }
+.ok-text { color: var(--ok); }
+.bad-text { color: var(--bad); }
+.xh { font-size: 20px; margin: 26px 0 4px; letter-spacing: -.02em; }
+.xh3 { font-size: 15px; margin: 18px 0 8px; }
+.xgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; }
+.xcard { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 18px; display: grid; gap: 10px; box-shadow: var(--shadow); }
+.xcard-head h3 { margin: 0; font-size: 16.5px; letter-spacing: -.01em; }
+.xcard-head .muted { display: block; margin-top: 2px; }
+.xcard-stat { font-size: 14px; }
+.xcard-stat b { color: var(--accent); }
+.xcard-act { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.xcard-act select { padding: 7px 8px; }
+.xresume { display: flex; gap: 12px; align-items: center; justify-content: space-between; flex-wrap: wrap; padding: 12px 16px; border-radius: 12px; background: var(--accent-soft); border: 1px solid var(--accent); }
+.xover { margin-top: 26px; }
+.xtbl { overflow-x: auto; }
+.xtbl table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.xtbl th, .xtbl td { border-bottom: 1px solid var(--line); padding: 8px 10px; text-align: left; white-space: nowrap; }
+.xtbl th { color: var(--muted); font-size: 12.5px; font-weight: 700; }
+.xoften { margin: 0; padding-left: 18px; font-size: 14px; display: grid; gap: 6px; }
+.xmissing { max-width: 720px; margin: 0 auto; }
+.xmissing code { background: var(--surface-2); padding: 1px 6px; border-radius: 6px; font-size: 13px; }
+
+/* 시험 화면 */
+.xbar { position: sticky; top: 64px; z-index: 5; display: flex; align-items: center; gap: 14px; padding: 10px 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); }
+.xbar-title { display: grid; margin-right: auto; min-width: 0; }
+.xbar-title b { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.xtimer { font: 800 24px/1 ui-monospace, "Cascadia Mono", Consolas, monospace; font-variant-numeric: tabular-nums; letter-spacing: .02em; }
+.xtimer.low { color: var(--bad); }
+.xtime-bar { margin: 8px 2px 14px; }
+.xtime-bar div { transition: width .5s linear; }
+.xtime-bar div.low { background: var(--bad); }
+.xconfirm { margin: 0 0 14px; padding: 14px 16px; border-radius: 12px; background: var(--surface); border: 2px solid var(--accent); }
+.xconfirm p { margin: 0 0 8px; }
+.xlayout { display: grid; grid-template-columns: minmax(0, 1fr) 230px; gap: 14px; align-items: start; }
+.xq .qhead { flex-wrap: wrap; }
+.xq .qhead .ghost.small:first-of-type { margin-left: auto; }
+.ghost.on { border-color: #d4a017; color: var(--text); background: color-mix(in srgb, #d4a017 14%, transparent); }
+.xq-img { background: #fff; border-radius: 10px; border: 1px solid var(--line); padding: 10px; display: grid; justify-items: center; gap: 6px; margin-bottom: 12px; }
+.xq-img img { width: 100%; max-width: 520px; height: auto; display: block; }
+.xq-fig { display: block; max-width: 100%; height: auto; margin: 8px auto; background: #fff; border-radius: 8px; padding: 6px; }
+.xq-text .src { margin-bottom: 10px; }
+.xchoices { display: flex; flex-direction: column; gap: 8px; }
+.xchoices.compact .choice { padding-top: 8px; padding-bottom: 8px; font-size: 14.5px; }
+.xshort { width: 100%; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); resize: vertical; font: inherit; color: inherit; }
+.xsheet { position: sticky; top: 140px; padding: 14px; }
+.xsheet-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+.xomr { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; }
+.xomr button { border: 1px solid var(--line); background: var(--surface); border-radius: 8px; padding: 4px 0 3px; display: grid; line-height: 1.2; min-height: 40px; }
+.xomr button span { font-size: 12.5px; font-weight: 700; }
+.xomr button small { font-size: 11px; color: var(--accent); min-height: 13px; }
+.xomr button.done { background: var(--surface-2); }
+.xomr button.cur { border-color: var(--text); box-shadow: 0 0 0 1px var(--text); }
+.xomr button.flag { border-color: #d4a017; box-shadow: inset 0 0 0 1px #d4a017; }
+
+/* 결과·해설 */
+.xreview .toolbar { margin-bottom: 14px; }
+.xscore { margin-bottom: 14px; }
+.xgridcard { margin-bottom: 14px; }
+.xans-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(58px, 1fr)); gap: 6px; }
+.xans-cell { display: grid; justify-items: center; padding: 6px 2px; border-radius: 8px; border: 1px solid var(--line); text-decoration: none; color: inherit; line-height: 1.25; }
+.xans-cell .n { font-size: 11.5px; color: var(--muted); }
+.xans-cell b { font-size: 15px; color: var(--ok); }
+.xans-cell small { font-size: 11px; color: var(--muted); }
+.xans-cell.bad { border-color: var(--bad); background: var(--bad-soft); }
+.xans-cell.bad small { color: var(--bad); }
+.xans-cell.ok { background: var(--ok-soft); border-color: transparent; }
+.xfilter { margin: 6px 0 12px; }
+.xitem { background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--line); border-radius: 12px; padding: 16px 18px; margin-bottom: 12px; scroll-margin-top: 80px; }
+.xitem.bad { border-left-color: var(--bad); }
+.xitem.ok { border-left-color: var(--ok); }
+.xitem-head { display: flex; gap: 10px; align-items: flex-start; }
+.xnum { flex: none; width: 30px; height: 30px; border-radius: 8px; background: var(--surface-2); display: grid; place-items: center; font-weight: 800; font-size: 14px; }
+.xitem-stem { flex: 1; font-weight: 700; line-height: 1.5; padding-top: 3px; }
+.xmark { flex: none; font-size: 12.5px; font-weight: 700; padding: 3px 9px; border-radius: 99px; background: var(--surface-2); color: var(--muted); }
+.xmark.ok { background: var(--ok-soft); color: var(--ok); }
+.xmark.bad { background: var(--bad-soft); color: var(--bad); }
+.xans { display: flex; gap: 20px; flex-wrap: wrap; margin: 10px 0 6px 40px; font-size: 14.5px; }
+.xopts { list-style: none; margin: 4px 0 8px 40px; padding: 0; display: grid; gap: 3px; font-size: 14px; color: var(--muted); }
+.xopts li { padding: 3px 8px; border-radius: 6px; }
+.xopts li .no { font-weight: 700; margin-right: 2px; }
+.xopts li.right { color: var(--ok); background: var(--ok-soft); font-weight: 500; }
+.xopts li.picked { color: var(--bad); background: var(--bad-soft); text-decoration: line-through; }
+.xexplain { margin: 10px 0 0 40px; padding: 12px 14px; border-radius: 10px; background: var(--surface-2); font-size: 14.5px; line-height: 1.7; }
+.xexplain > strong { display: block; font-size: 12.5px; color: var(--accent); margin-bottom: 4px; }
+.ex-p { margin: 0; }
+.ex-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.ex-list li { display: flex; gap: 8px; }
+.ex-list li.ex-lead { display: block; margin-bottom: 2px; }
+.ex-mark { flex: none; min-width: 22px; color: var(--accent); }
+.xsrc { margin: 10px 0 0 40px; }
+.xsrc summary { cursor: pointer; color: var(--muted); font-size: 13.5px; padding: 4px 0; }
+.xsrc[open] summary { margin-bottom: 8px; }
+
+@media (max-width: 860px) {
+  .xlayout { grid-template-columns: 1fr; }
+  .xsheet { position: static; order: -1; }
+  .xomr { grid-template-columns: repeat(auto-fill, minmax(44px, 1fr)); }
+  .xbar { top: 104px; gap: 10px; }
+  .xtimer { font-size: 20px; }
+  .xans, .xopts, .xexplain, .xsrc { margin-left: 0; }
+}
+.xbar .primary { white-space: nowrap; flex: none; }
+.xcard-note { margin: 2px 0 6px; font-size: 12.5px; color: var(--muted); }

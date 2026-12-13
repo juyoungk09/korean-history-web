@@ -4,12 +4,14 @@ import Timeline from "./components/Timeline.jsx";
 import Summary from "./components/Summary.jsx";
 import Quiz from "./components/Quiz.jsx";
 import WrongNote from "./components/WrongNote.jsx";
+import Exam from "./components/Exam.jsx";
 
 const TABS = [
   ["timeline", "연대기"],
   ["summary", "단원 정리"],
   ["quiz", "퀴즈"],
   ["wrong", "오답 노트"],
+  ["exam", "모의고사"],
 ];
 
 export default function App() {
@@ -89,6 +91,10 @@ export default function App() {
         <div hidden={tab !== "quiz"}>
           <Quiz launch={launch} onRecord={record} stat={stat} active={tab === "quiz"} />
         </div>
+        {/* 모의고사도 시험 중에 탭을 옮겨도 이어지도록 숨기기만 한다 */}
+        <div hidden={tab !== "exam"}>
+          <Exam active={tab === "exam"} />
+        </div>
         {tab === "wrong" && (
           <WrongNote
             wrong={wrong}
@@ -98,7 +104,7 @@ export default function App() {
         )}
       </main>
 
-      <footer>동아출판 한국사 II 교과서 스캔본(73~149쪽)에 실린 내용만으로 만든 학습 자료입니다. 스캔본에 없는 118~122쪽, 140~144쪽, 150쪽 이후 내용은 포함되지 않았습니다.</footer>
+      <footer>동아출판 한국사 II 교과서 스캔본(73~149쪽)에 실린 내용만으로 만든 학습 자료입니다. 스캔본에 없는 118~122쪽, 140~144쪽, 150쪽 이후 내용은 포함되지 않았습니다. 모의고사 탭의 문제는 이 컴퓨터에 있는 PDF에서 가져온 것으로, 공개 사이트에는 올리지 않습니다.</footer>
     </>
   );
 }
