@@ -269,7 +269,7 @@ mark { background: var(--accent-soft); color: inherit; border-radius: 3px; paddi
 .xq .qhead .ghost.small:first-of-type { margin-left: auto; }
 .ghost.on { border-color: #d4a017; color: var(--text); background: color-mix(in srgb, #d4a017 14%, transparent); }
 .xq-img { background: #fff; border-radius: 10px; border: 1px solid var(--line); padding: 10px; display: grid; justify-items: center; gap: 6px; margin-bottom: 12px; }
-.xq-img img { width: 100%; max-width: 520px; height: auto; display: block; }
+.xq-img img { width: 100%; max-width: 470px; height: auto; display: block; }
 .xq-fig { display: block; max-width: 100%; height: auto; margin: 8px auto; background: #fff; border-radius: 8px; padding: 6px; }
 .xq-text .src { margin-bottom: 10px; }
 .xchoices { display: flex; flex-direction: column; gap: 8px; }
@@ -334,3 +334,21 @@ mark { background: var(--accent-soft); color: inherit; border-radius: 3px; paddi
 }
 .xbar .primary { white-space: nowrap; flex: none; }
 .xcard-note { margin: 2px 0 6px; font-size: 12.5px; color: var(--muted); }
+
+/* 연대기 — 대통령·정당 변천사 */
+.tl-views { margin-bottom: 14px; }
+.lin-body h3 { margin: 26px 0 8px; font-size: 18px; }
+.lin-body h3:first-of-type { margin-top: 6px; }
+.lin-body .legend { color: var(--muted); font-size: 13px; margin: 0 0 6px; }
+.lin-body .x { color: var(--accent); font-weight: 700; margin-left: 1px; }
+.lin-body table.lin td:first-child { white-space: nowrap; }
+.lin-body table.lin td:last-child { white-space: nowrap; color: var(--muted); font-size: 12.5px; }
+.lin-body tr.era td { background: var(--accent-soft); font-weight: 700; font-size: 13px; padding: 6px 10px; white-space: normal !important; color: var(--text) !important; }
+.lin-body tr.ref td { color: var(--muted); font-style: italic; }
+.lin-body small { color: var(--muted); }
+.lin-body .flow { margin: 6px 0 10px; }
+@media (max-width: 640px) {
+  .lin-body table.lin th, .lin-body table.lin td { min-width: 150px; }
+  .lin-body table.lin td:first-child, .lin-body table.lin th:first-child, .lin-body table.lin td:last-child, .lin-body table.lin th:last-child { min-width: 0; }
+  .lin-body tr.era td { min-width: 0 !important; }
+}

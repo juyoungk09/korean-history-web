@@ -116,7 +116,11 @@ function ExamList({ data, hist, onStart, onBook, resume, onResume }) {
         </div>
         {e.excluded?.length > 0 && (
           <p className="xcard-note">
-            교과서 범위 밖 {e.excluded.length}문항({e.excluded[0]}~{e.excluded[e.excluded.length - 1]}번)은 뺐습니다.
+            교과서 범위 밖 {e.excluded.length}문항(
+            {e.excluded.length > 1 && e.excluded[e.excluded.length - 1] - e.excluded[0] === e.excluded.length - 1
+              ? `${e.excluded[0]}~${e.excluded[e.excluded.length - 1]}`
+              : e.excluded.join(", ")}
+            번)은 뺐습니다.
           </p>
         )}
         <div className="xcard-stat">

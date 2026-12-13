@@ -1,6 +1,9 @@
 import { useMemo, useState } from "react";
 import { UNITS } from "../data.js";
-import { EVS, fmtShort, unitCode } from "../lib.js";
+import { EVS, fmtShort, unitCode, useStored } from "../lib.js";
+import { PARTIES, PRESIDENTS } from "../lineage.js";
+
+const VIEWS = [["events", "사건 연대기"], ["pres", "대통령 변천사"], ["party", "정당 변천사"]];
 
 const SIDES = [["all", "전체"], ["남", "남한"], ["북", "북한"], ["국제", "국제"]];
 
@@ -16,7 +19,27 @@ function DateCell({ y, hide }) {
   return <div className="date">{fmtShort(y)}</div>;
 }
 
-export default function Timeline({ unit, setUnit }) {
+export default function Timeline(props) {
+  const [view, setView] = useStored("kh_tl_view", "events");
+  return (
+    <>
+      <div className="seg tl-views">
+        {VIEWS.map(([v, l]) => (
+          <button key={v} className={view === v ? "on" : ""} onClick={() => setView(v)}>
+            {l}
+          </button>
+        ))}
+      </div>
+      {view === "events" ? (
+        <Events {...props} />
+      ) : (
+        <article className="sum-body lin-body" dangerouslySetInnerHTML={{ __html: view === "pres" ? PRESIDENTS : PARTIES }} />
+      )}
+    </>
+  );
+}
+
+function Events({ unit, setUnit }) {
   const [q, setQ] = useState("");
   const [side, setSide] = useState("all");
   const [keyOnly, setKeyOnly] = useState(false);
