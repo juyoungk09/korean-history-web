@@ -82,9 +82,10 @@ export function reshuffle(q) {
 export function buildQuiz(units, type, count) {
   const sel = new Set(units);
   const evs = EVS.filter((e) => sel.has(e.u) && !e.extra);
-  const keyEvs = evs.filter((e) => e.k);
+  const dated = evs.filter((e) => !e.nd); // nd: 날짜가 교과서에 없는 사건 → 연도·순서 문제 제외
+  const keyEvs = dated.filter((e) => e.k);
   const bankIdx = shuffle(QUESTIONS.map((_, i) => i).filter((i) => sel.has(QUESTIONS[i].u)));
-  const yearPool = shuffle(keyEvs.length >= 8 ? keyEvs : evs);
+  const yearPool = shuffle(keyEvs.length >= 8 ? keyEvs : dated);
   const govPool = shuffle(evs.filter((e) => e.gov && (e.gov !== "미군정기" || e.k)));
   const out = [], used = new Set();
   const push = (q) => (q && !used.has(q.key) ? (used.add(q.key), out.push(q), true) : false);
@@ -92,7 +93,7 @@ export function buildQuiz(units, type, count) {
     bank: () => { while (bankIdx.length) if (push(makeBank(bankIdx.pop()))) return true; return false; },
     year: () => { while (yearPool.length) if (push(makeYear(yearPool.pop()))) return true; return false; },
     gov: () => { while (govPool.length) if (push(makeGov(govPool.pop()))) return true; return false; },
-    order: () => { for (let i = 0; i < 5; i++) if (evs.length >= 4 && push(makeOrder(evs))) return true; return false; },
+    order: () => { for (let i = 0; i < 5; i++) if (dated.length >= 4 && push(makeOrder(dated))) return true; return false; },
   };
   const seq = type === "mix" ? ["bank", "year", "bank", "order", "gov", "bank"] : [type];
   let i = 0, fails = 0;

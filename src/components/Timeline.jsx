@@ -92,7 +92,7 @@ export default function Timeline({ unit, setUnit }) {
                     {e.gov && <span className="pill gov">{e.gov}</span>}
                     {e.side === "북" && <span className="pill n">북한</span>}
                     {e.side === "국제" && <span className="pill i">국제·광복 이전</span>}
-                    {e.extra && <span className="pill extra">참고 · 교과서 범위 밖일 수 있음</span>}
+                    {e.nd && <span className="pill extra">날짜는 교과서에 없음</span>}
                   </div>
                 </div>
               </div>
